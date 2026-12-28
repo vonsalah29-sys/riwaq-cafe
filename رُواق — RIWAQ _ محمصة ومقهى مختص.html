@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>رُواق — RIWAQ | محمصة ومقهى مختص في قلب مراكش</title>
+
+  <!-- Google Fonts: Cairo & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#0b0908',
+            mocha: '#14100d',
+            roasted: '#1d1713',
+            cream: '#f5efe6',
+            gold: '#c89b6e',
+            goldLight: '#dfc09f',
+            sand: '#a39382',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          },
+          boxShadow: {
+            luxury: '0 25px 60px -15px rgba(0, 0, 0, 0.75)',
+            goldGlow: '0 0 40px rgba(200, 155, 110, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Toastify CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-espresso: #0b0908;
+      --bg-mocha: #14100d;
+      --text-cream: #f5efe6;
+      --accent-gold: #c89b6e;
+      --muted-sand: #a39382;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-espresso);
+      color: var(--text-cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Film Grain Noise Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Magnetic Cursor (Desktop only) */
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 0.28s ease,
+                    border-color 0.28s ease,
+                    opacity 0.25s ease;
+      }
+      .custom-cursor-dot {
+        width: 7px;
+        height: 7px;
+        background-color: #c89b6e;
+      }
+      .custom-cursor-ring {
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(200, 155, 110, 0.55);
+        background-color: transparent;
+      }
+      .cursor-hover .custom-cursor-ring {
+        width: 64px;
+        height: 64px;
+        border-color: #c89b6e;
+        background-color: rgba(200, 155, 110, 0.12);
+      }
+      .cursor-hover .custom-cursor-dot {
+        opacity: 0;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2f251e;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c89b6e;
+    }
+
+    /* Hide scrollbar on horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Glassmorphism Navbar */
+    .glass-nav {
+      background: rgba(11, 9, 8, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 239, 230, 0.08);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-nav.scrolled {
+      background: rgba(11, 9, 8, 0.88);
+      border-color: rgba(200, 155, 110, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Editorial Luxury Card */
+    .luxury-card {
+      background: linear-gradient(155deg, rgba(25, 20, 16, 0.92), rgba(14, 11, 9, 0.98));
+      border: 1px solid rgba(200, 155, 110, 0.14);
+      transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .luxury-card:hover {
+      border-color: rgba(200, 155, 110, 0.45);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 30px rgba(200, 155, 110, 0.1);
+    }
+
+    /* Hero Mask Reveal */
+    .mask-line {
+      overflow: hidden;
+      display: block;
+    }
+    .mask-line > span {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    /* Seamless Infinite Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+
+    /* Vertical Scroll Indicator Line */
+    @keyframes scrollDrop {
+      0% { transform: translateY(-100%); opacity: 0; }
+      30% { opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+    .scroll-line-anim {
+      animation: scrollDrop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    /* Sliding Category Pill */
+    #categoryIndicator {
+      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, width;
+    }
+
+    /* Cart Badge Bounce */
+    @keyframes badgeBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.38); }
+      65% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .badge-bounce {
+      animation: badgeBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Gallery Card Tilt Shine */
+    .gallery-tile {
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(200, 155, 110, 0.18) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.8s ease;
+      pointer-events: none;
+    }
+    .gallery-tile:hover::after {
+      transform: translateX(120%);
+    }
+
+    /* Swiper Customization */
+    .swiper-pagination-bullet {
+      background: rgba(245, 239, 230, 0.3);
+      opacity: 1;
+      width: 8px;
+      height: 8px;
+      transition: all 0.35s ease;
+    }
+    .swiper-pagination-bullet-active {
+      background: #c89b6e;
+      width: 28px;
+      border-radius: 999px;
+    }
+
+    /* SweetAlert2 Luxury Dark Espresso Override */
+    .swal2-popup {
+      font-family: 'Cairo', sans-serif !important;
+      background: #14100d !important;
+      color: #f5efe6 !important;
+      border: 1px solid rgba(200, 155, 110, 0.32) !important;
+      border-radius: 26px !important;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8) !important;
+    }
+    .swal2-title, .swal2-html-container {
+      color: #f5efe6 !important;
+    }
+    .swal2-input {
+      background: #0b0908 !important;
+      color: #f5efe6 !important;
+      border: 1px solid rgba(200, 155, 110, 0.35) !important;
+      border-radius: 12px !important;
+    }
+
+    /* Toastify RTL Dark Gold Theme */
+    .toastify {
+      font-family: 'Cairo', sans-serif !important;
+      direction: rtl !important;
+      border-radius: 16px !important;
+      border: 1px solid rgba(200, 155, 110, 0.4) !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65) !important;
+    }
+
+    /* QR Box Styling */
+    #qrContainer canvas, #qrContainer img {
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    #modalQrBox canvas, #modalQrBox img {
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+
+    /* Customization Option Active State */
+    .opt-pill.selected {
+      background: #c89b6e;
+      color: #0b0908;
+      border-color: #c89b6e;
+      font-weight: 800;
+    }
+  </style>
+</head>
+
+<body class="bg-espresso text-cream selection:bg-gold selection:text-espresso">
+
+  <!-- Film Grain Noise Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor (Desktop) -->
+  <div class="custom-cursor-dot hidden md:block" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring hidden md:block" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ==================== CINEMATIC PRELOADER ==================== -->
+  <div id="preloader" class="fixed inset-0 z-[9998] bg-espresso flex flex-col items-center justify-center px-6">
+    <div class="text-center space-y-5">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl border border-gold/40 bg-mocha/80 shadow-goldGlow">
+        <i data-lucide="coffee" class="w-8 h-8 text-gold stroke-[1.75]"></i>
+      </div>
+      <div>
+        <h1 class="text-4xl sm:text-5xl font-black tracking-wide text-cream">رُواق</h1>
+        <p class="font-amiri italic text-gold tracking-[0.22em] text-sm mt-1">RIWAQ ROASTERY • MARRAKESH</p>
+      </div>
+      <div class="w-56 sm:w-64 h-[2px] bg-cream/10 rounded-full overflow-hidden mx-auto">
+        <div id="preloaderBar" class="h-full w-0 bg-gradient-to-l from-goldLight via-gold to-[#9c6e44]"></div>
+      </div>
+      <div id="preloaderPercent" class="font-amiri text-sm text-sand tracking-widest">0%</div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING GLASS NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 lg:px-10 pt-3 sm:pt-4 transition-all duration-300">
+    <nav id="mainNav" class="glass-nav max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group magnetic-target">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold to-[#8a5d36] flex items-center justify-center shadow-goldGlow transition-transform duration-300 group-hover:rotate-6">
+          <i data-lucide="coffee" class="w-5 h-5 text-espresso stroke-[2.2]"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="text-lg sm:text-xl font-black text-cream tracking-tight">رُواق</span>
+            <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-gold"></span>
+            <span class="hidden sm:inline-block font-amiri italic text-gold text-sm tracking-widest">RIWAQ</span>
+          </div>
+          <span class="text-[10px] sm:text-[11px] text-sand font-medium block">محمصة ومقهى مختص</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links (Desktop) -->
+      <div class="hidden lg:flex items-center gap-7 text-sm font-semibold text-cream/80">
+        <a href="#story" class="hover:text-gold transition-colors magnetic-target">قصتنا</a>
+        <a href="#showcase" class="hover:text-gold transition-colors magnetic-target">المشروبات المميزة</a>
+        <a href="#menu" class="hover:text-gold transition-colors magnetic-target">المنيو</a>
+        <a href="#qr-experience" class="hover:text-gold transition-colors magnetic-target">QR الطاولات</a>
+        <a href="#gallery" class="hover:text-gold transition-colors magnetic-target">الأجواء</a>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Table Badge -->
+        <button
+          id="navTableBtn"
+          type="button"
+          class="magnetic-target flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-xl bg-roasted/90 border border-gold/25 hover:border-gold text-xs sm:text-sm font-semibold text-cream transition-all"
+          title="تغيير رقم الطاولة"
+        >
+          <i data-lucide="utensils-crossed" class="w-4 h-4 text-gold"></i>
+          <span id="navTableText" class="max-w-[85px] sm:max-w-none truncate">طاولة 01</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button
+          id="openCartBtn"
+          type="button"
+          class="magnetic-target relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-l from-gold to-[#b08053] text-espresso font-extrabold text-xs sm:text-sm hover:brightness-110 active:scale-95 transition-all shadow-goldGlow"
+        >
+          <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]"></i>
+          <span class="hidden sm:inline">السلة</span>
+          <span id="cartBadge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-espresso text-gold text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== 1. CINEMATIC HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-16">
+    <!-- Atmospheric Background Image with Parallax Zoom -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img
+        id="heroBgImg"
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/0b0908/c89b6e?text=RIWAQ+CAFE'"
+        alt="تحضير القهوة المختصة في مقهى رُواق مراكش"
+        class="w-full h-full object-cover object-center scale-110 opacity-45"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/55 to-espresso"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,#0b0908_95%)]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-7">
+      <!-- Subtitle Eyebrow -->
+      <div class="hero-fade inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/30 bg-mocha/60 backdrop-blur-md text-gold text-xs sm:text-sm font-semibold">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+        <span>مراكش — حي جليز</span>
+        <span class="text-sand/50">•</span>
+        <span class="font-amiri italic tracking-wider">Specialty Coffee Roastery</span>
+      </div>
+
+      <!-- Editorial Headline with Mask Reveal -->
+      <h1 class="text-4xl sm:text-6xl lg:text-[4.6rem] font-black leading-[1.22] tracking-tight text-cream">
+        <span class="mask-line"><span>القهوة كما يجب</span></span>
+        <span class="mask-line">
+          <span>أن <em class="font-amiri italic font-normal text-transparent bg-clip-text bg-gradient-to-l from-goldLight via-gold to-[#a87849] px-1">تُعاش</em> بكل تفاصيلها</span>
+        </span>
+      </h1>
+
+      <!-- Description -->
+      <p class="hero-fade text-base sm:text-lg lg:text-xl text-cream/75 max-w-2xl mx-auto leading-relaxed font-light">
+        نحمص أجود المحاصيل الموسمية يومياً في قلب مراكش، لنقدم لك كوباً متوازناً يجمع بين أصالة الحرفة ودقة الاستخلاص المختص.
+      </p>
+
+      <!-- Magnetic CTAs -->
+      <div class="hero-fade flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <a
+          href="#menu"
+          class="magnetic-target w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-l from-gold to-[#b08053] text-espresso font-extrabold text-sm sm:text-base shadow-goldGlow hover:brightness-110 active:scale-95 transition-all"
+        >
+          <span>استكشف المنيو</span>
+          <i data-lucide="arrow-left" class="w-4 h-4 stroke-[2.5]"></i>
+        </a>
+        <button
+          type="button"
+          onclick="promptTableSelect()"
+          class="magnetic-target w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl border border-gold/40 bg-mocha/60 backdrop-blur-md text-cream font-bold text-sm sm:text-base hover:border-gold hover:bg-roasted/80 active:scale-95 transition-all"
+        >
+          <i data-lucide="calendar-check" class="w-4 h-4 text-gold"></i>
+          <span>احجز طاولتك / اطلب الآن</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Animated Vertical Scroll Indicator -->
+    <a href="#marquee" class="hero-fade absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-sand/80 hover:text-gold transition-colors">
+      <span class="text-[11px] font-semibold tracking-widest uppercase">اسحب للأسفل</span>
+      <div class="w-[1px] h-12 bg-cream/15 relative overflow-hidden">
+        <div class="w-full h-1/2 bg-gold scroll-line-anim"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ==================== SEAMLESS INFINITE MARQUEE ==================== -->
+  <div id="marquee" class="marquee-wrapper border-y border-gold/15 bg-mocha/70 py-4 overflow-hidden select-none">
+    <div class="marquee-track items-center gap-10 text-sm sm:text-base font-bold text-cream/85">
+      <div class="flex items-center gap-10 pl-10">
+        <span class="flex items-center gap-3"><i data-lucide="flame" class="w-4 h-4 text-gold"></i> تحميص يومي طازج</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold/60"></span>
+        <span class="flex items-center gap-3"><i data-lucide="globe" class="w-4 h-4 text-gold"></i> حبوب إثيوبية وكولومبية مختارة</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold/60"></span>
+        <span class="flex items-center gap-3"><i data-lucide="zap" class="w-4 h-4 text-gold"></i> توصيل سريع مباشرة لطاولتك</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold/60"></span>
+        <span class="flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4 text-gold"></i> تجربة قهوة مختصة في قلب مراكش</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold/60"></span>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="flex items-center gap-10 pl-10" aria-hidden="true">
+        <span class="flex items-center gap-3"><i data-lucide="flame" class="w-4 h-4 text-gold"></i> تحميص يومي طازج</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold/60"></span>
+        <span class="flex items-center gap-3"><i data-lucide="globe" class="w-4 h-4 text-gold"></i> حبوب إثيوبية وكولومبية مختارة</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold/60"></span>
+        <span class="flex items-center gap-3"><i data-lucide="zap" class="w-4 h-4 text-gold"></i> توصيل سريع مباشرة لطاولتك</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold/60"></span>
+        <span class="flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4 text-gold"></i> تجربة قهوة مختصة في قلب مراكش</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold/60"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. OUR STORY & CRAFT (PARALLAX SPLIT) ==================== -->
+  <section id="story" class="py-20 sm:py-32 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <!-- Editorial Copy + Animated Counters -->
+        <div class="lg:col-span-6 space-y-7 reveal-up">
+          <div class="inline-flex items-center gap-2.5 text-gold text-xs sm:text-sm font-bold tracking-wider uppercase">
+            <span class="w-8 h-[1px] bg-gold"></span>
+            <span>قصتنا وحرفتنا</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-5xl font-black leading-[1.2] text-cream">
+            من المزرعة إلى فنجانك…
+            <span class="font-amiri italic font-normal text-gold block mt-1">بكل شغف ودقة</span>
+          </h2>
+
+          <p class="text-sand text-base sm:text-lg leading-relaxed">
+            في <strong class="text-cream font-bold">رُواق</strong>، نؤمن بأن القهوة المختصة طقس هادئ وتجربة حسية متكاملة. نتعاون مع مزارع مستدامة في إثيوبيا، كولومبيا، والبرازيل، ونضبط منحنيات التحميص يومياً لنبرز النكهات الطبيعية لكل محصول.
+          </p>
+
+          <!-- Animated Counters Grid -->
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-gold/15">
+            <div>
+              <div class="text-3xl sm:text-4xl font-black text-gold font-amiri">
+                +<span class="counter" data-target="12">0</span>
+              </div>
+              <div class="text-xs sm:text-sm text-sand mt-1">نوع حبوب مختصة</div>
+            </div>
+            <div>
+              <div class="text-3xl sm:text-4xl font-black text-cream font-amiri">
+                +<span class="counter" data-target="4500">0</span>
+              </div>
+              <div class="text-xs sm:text-sm text-sand mt-1">كوب أسبوعياً</div>
+            </div>
+            <div>
+              <div class="text-3xl sm:text-4xl font-black text-gold font-amiri">
+                <span class="counter" data-target="98">0</span>%
+              </div>
+              <div class="text-xs sm:text-sm text-sand mt-1">رضا الزبناء</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stacked Parallax Images -->
+        <div class="lg:col-span-6 relative h-[430px] sm:h-[520px]">
+          <div class="parallax-img-slow absolute top-0 right-0 w-[72%] h-[78%] rounded-3xl overflow-hidden border border-gold/20 shadow-luxury">
+            <img
+              src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/700x800/14100d/c89b6e?text=Roastery'"
+              alt="حبوب قهوة مختصة محمصة طازجة"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="parallax-img-fast absolute bottom-0 left-0 w-[56%] h-[58%] rounded-3xl overflow-hidden border-4 border-espresso shadow-luxury">
+            <img
+              src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/600x600/1d1713/c89b6e?text=Pour+Over'"
+              alt="استخلاص القهوة المقطرة يدوياً"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- Floating Editorial Badge -->
+          <div class="hidden sm:flex absolute top-8 left-4 px-5 py-3.5 rounded-2xl bg-mocha/90 backdrop-blur-md border border-gold/30 shadow-goldGlow items-center gap-3">
+            <i data-lucide="award" class="w-6 h-6 text-gold"></i>
+            <div>
+              <div class="text-xs font-bold text-cream">معيار الجودة</div>
+              <div class="text-[11px] text-gold font-amiri">SCA Grade 86+</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SIGNATURE SHOWCASE (SWIPER) ==================== -->
+  <section id="showcase" class="py-20 sm:py-28 bg-mocha/45 border-y border-gold/10 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal-up">
+        <div>
+          <span class="inline-flex items-center gap-2 text-gold text-xs sm:text-sm font-bold tracking-wider uppercase">
+            <span class="w-8 h-[1px] bg-gold"></span>
+            إبداعات رُواق
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-cream mt-2">
+            المشروبات <span class="text-gold font-amiri italic font-normal">المميزة</span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="sig-prev magnetic-target w-11 h-11 rounded-xl border border-gold/30 hover:border-gold bg-roasted/80 flex items-center justify-center text-cream transition-all" aria-label="السابق">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+          <button type="button" class="sig-next magnetic-target w-11 h-11 rounded-xl border border-gold/30 hover:border-gold bg-roasted/80 flex items-center justify-center text-cream transition-all" aria-label="التالي">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Swiper Container -->
+      <div class="swiper signatureSwiper !overflow-visible">
+        <div class="swiper-wrapper" id="signatureWrapper">
+          <!-- Populated dynamically from MENU_ITEMS -->
+        </div>
+        <div class="swiper-pagination !relative !mt-8"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. INTERACTIVE MENU SECTION ==================== -->
+  <section id="menu" class="py-20 sm:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Heading + Search -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+        <div>
+          <span class="inline-flex items-center gap-2 text-gold text-xs sm:text-sm font-bold tracking-wider uppercase">
+            <span class="w-8 h-[1px] bg-gold"></span>
+            القائمة الكاملة
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-cream mt-2">
+            اختياراتنا <span class="text-gold">المختصة</span>
+          </h2>
+        </div>
+
+        <!-- Live Search -->
+        <div class="relative w-full lg:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-gold absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="menuSearch"
+            type="text"
+            placeholder="ابحث عن قهوة، حلى، أو نكهة..."
+            class="w-full pr-11 pl-4 py-3.5 rounded-2xl bg-mocha border border-gold/20 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/15 text-sm text-cream placeholder:text-sand/60 transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs with Sliding Animated Pill -->
+      <div class="relative mb-10 overflow-x-auto no-scrollbar pb-2">
+        <div id="categoryBar" class="relative inline-flex items-center gap-1 p-1.5 rounded-2xl bg-mocha border border-gold/15 min-w-max">
+          <!-- Sliding Gold Pill -->
+          <div id="categoryIndicator" class="absolute top-1.5 bottom-1.5 rounded-xl bg-gradient-to-l from-gold to-[#b08053] shadow-goldGlow z-0"></div>
+
+          <button type="button" data-cat="all" class="cat-tab relative z-10 px-5 py-2.5 rounded-xl text-sm font-extrabold text-espresso transition-colors whitespace-nowrap">
+            الكل
+          </button>
+          <button type="button" data-cat="hot" class="cat-tab relative z-10 px-5 py-2.5 rounded-xl text-sm font-bold text-cream/80 hover:text-cream transition-colors whitespace-nowrap">
+            قهوة ساخنة
+          </button>
+          <button type="button" data-cat="cold" class="cat-tab relative z-10 px-5 py-2.5 rounded-xl text-sm font-bold text-cream/80 hover:text-cream transition-colors whitespace-nowrap">
+            قهوة باردة
+          </button>
+          <button type="button" data-cat="bakery" class="cat-tab relative z-10 px-5 py-2.5 rounded-xl text-sm font-bold text-cream/80 hover:text-cream transition-colors whitespace-nowrap">
+            حلويات ومخبوزات
+          </button>
+          <button type="button" data-cat="offers" class="cat-tab relative z-10 px-5 py-2.5 rounded-xl text-sm font-bold text-cream/80 hover:text-cream transition-colors whitespace-nowrap">
+            عروض خاصة
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyMenuState" class="hidden text-center py-20 rounded-3xl border border-gold/15 bg-mocha/60">
+        <i data-lucide="coffee" class="w-12 h-12 text-gold/50 mx-auto mb-4"></i>
+        <h3 class="text-lg font-bold text-cream">لم نجد نتائج مطابقة لبحثك</h3>
+        <p class="text-sm text-sand mt-1">جرّب كتابة كلمة أخرى أو اختر قسماً آخر من الأعلى.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. INTERACTIVE TABLE & QR EXPERIENCE ==================== -->
+  <section id="qr-experience" class="py-20 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="luxury-card rounded-[2rem] p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+        <div class="absolute -left-24 -top-24 w-72 h-72 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+
+        <div class="grid md:grid-cols-12 gap-10 items-center relative z-10">
+          <div class="md:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-bold">
+              <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+              تجربة الطاولات الذكية
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-cream leading-tight">
+              مولّد رمز QR <span class="text-gold font-amiri italic font-normal">للطاولات</span>
+            </h2>
+            <p class="text-sand text-sm sm:text-base leading-relaxed">
+              اختر رقم طاولتك من 01 إلى 20 لإنشاء رمز QR فوري قابل للطباعة. عند مسحه بكاميرا الهاتف، يُفتح المنيو تلقائياً برقم الطاولة المدمج ويصل الطلب مباشرة لفريق التحضير عبر واتساب.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <div class="flex items-center gap-2 bg-espresso border border-gold/30 rounded-xl px-3 py-2">
+                <span class="text-xs text-sand font-semibold">طاولة:</span>
+                <input
+                  id="qrTableInput"
+                  type="number"
+                  min="1"
+                  max="20"
+                  value="01"
+                  class="w-16 bg-transparent text-center font-black text-cream text-lg focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="button"
+                onclick="updateQRPreview()"
+                class="magnetic-target px-5 py-3 rounded-xl bg-gradient-to-l from-gold to-[#b08053] text-espresso font-extrabold text-sm hover:brightness-110 active:scale-95 transition-all"
+              >
+                توليد الرمز
+              </button>
+
+              <button
+                type="button"
+                onclick="simulateScanTable()"
+                class="magnetic-target px-5 py-3 rounded-xl border border-gold/35 bg-roasted/80 text-cream font-bold text-sm hover:border-gold transition-all flex items-center gap-2"
+              >
+                <i data-lucide="scan-line" class="w-4 h-4 text-gold"></i>
+                <span>محاكاة المسح</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="openPrintQRModal()"
+                class="magnetic-target px-4 py-3 rounded-xl border border-cream/15 hover:border-gold/50 text-cream/85 font-semibold text-sm transition-all flex items-center gap-2"
+              >
+                <i data-lucide="printer" class="w-4 h-4 text-gold"></i>
+                <span>طباعة</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live QR Card -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="bg-cream p-6 rounded-3xl shadow-luxury text-center w-full max-w-[250px] border-4 border-gold/30">
+              <div id="qrContainer" class="flex justify-center"></div>
+              <div class="mt-4 text-espresso font-black text-base">مقهى رُواق — طاولة <span id="qrTableLabel">01</span></div>
+              <div class="text-[11px] text-espresso/65 font-semibold mt-0.5">امسح الرمز للطلب مباشرة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ATMOSPHERE & GALLERY STRIP ==================== -->
+  <section id="gallery" class="py-20 sm:py-28 border-t border-gold/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+        <span class="text-gold text-xs sm:text-sm font-bold tracking-wider uppercase">أجواء رُواق</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-cream mt-2">
+          تفاصيل <span class="font-amiri italic font-normal text-gold">تُروى</span> بالضوء والعطر
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="gallery-tile rounded-3xl h-56 sm:h-72 border border-gold/15">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x800/14100d/c89b6e?text=Latte+Art'" alt="لاتيه آرت" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" loading="lazy" />
+        </div>
+        <div class="gallery-tile rounded-3xl h-56 sm:h-72 lg:mt-8 border border-gold/15">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x800/14100d/c89b6e?text=Interior'" alt="ديكور المقهى" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" loading="lazy" />
+        </div>
+        <div class="gallery-tile rounded-3xl h-56 sm:h-72 border border-gold/15">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x800/14100d/c89b6e?text=Espresso'" alt="استخلاص الإسبريسو" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" loading="lazy" />
+        </div>
+        <div class="gallery-tile rounded-3xl h-56 sm:h-72 lg:mt-8 border border-gold/15">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x800/14100d/c89b6e?text=Riwaq'" alt="جلسة هادئة في رُواق" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. LUXURY FOOTER ==================== -->
+  <footer class="bg-mocha/80 border-t border-gold/15 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-cream/10">
+        <!-- Brand -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-[#8a5d36] flex items-center justify-center">
+              <i data-lucide="coffee" class="w-5 h-5 text-espresso stroke-[2.2]"></i>
+            </div>
+            <div>
+              <div class="text-xl font-black text-cream">رُواق — RIWAQ</div>
+              <div class="text-xs text-gold font-amiri italic">محمصة ومقهى مختص • مراكش</div>
+            </div>
+          </div>
+          <p class="text-sm text-sand leading-relaxed max-w-sm">
+            وجهتك اليومية للقهوة المختصة المحمّصة بعناية، المخبوزات الطازجة، والأجواء الهادئة في قلب حي جليز بمراكش.
+          </p>
+        </div>
+
+        <!-- Hours & Location -->
+        <div class="space-y-3 text-sm text-cream/80">
+          <h4 class="font-extrabold text-cream text-base mb-4">العنوان وساعات العمل</h4>
+          <p class="flex items-center gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0"></i>
+            <span>مراكش — حي جليز، شارع محمد الخامس</span>
+          </p>
+          <p class="flex items-center gap-2.5">
+            <i data-lucide="clock" class="w-4 h-4 text-gold shrink-0"></i>
+            <span>يومياً: 07:30 صباحاً — 11:30 ليلاً</span>
+          </p>
+          <p class="flex items-center gap-2.5">
+            <i data-lucide="phone" class="w-4 h-4 text-gold shrink-0"></i>
+            <span dir="ltr">+212 6 00 00 00 00</span>
+          </p>
+        </div>
+
+        <!-- Social & Links -->
+        <div class="space-y-4">
+          <h4 class="font-extrabold text-cream text-base">تواصل معنا</h4>
+          <div class="flex items-center gap-3">
+            <a href="https://wa.me/212600000000" target="_blank" rel="noopener noreferrer" class="magnetic-target w-11 h-11 rounded-xl border border-gold/25 bg-roasted hover:border-gold flex items-center justify-center text-gold transition-all" aria-label="واتساب">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="magnetic-target w-11 h-11 rounded-xl border border-gold/25 bg-roasted hover:border-gold flex items-center justify-center text-gold transition-all" aria-label="إنستغرام">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="mailto:hello@riwaqcafe.ma" class="magnetic-target w-11 h-11 rounded-xl border border-gold/25 bg-roasted hover:border-gold flex items-center justify-center text-gold transition-all" aria-label="البريد الإلكتروني">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </a>
+          </div>
+          <p class="text-xs text-sand/70 pt-2">
+            الطلب السريع متاح مباشرة من الطاولة عبر واتساب بدون انتظار.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand/70">
+        <p>© 2026 جميع الحقوق محفوظة — <span class="text-gold font-bold">مقهى رُواق (RIWAQ)</span></p>
+        <p class="font-amiri italic tracking-wider">Crafted with passion in Marrakesh</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 7. SLIDE-OVER CART DRAWER (RTL Left) ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 left-0 h-full w-full max-w-md bg-mocha border-r border-gold/25 z-50 flex flex-col shadow-luxury -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+    aria-label="سلة الطلبات"
+  >
+    <!-- Header -->
+    <div class="p-5 border-b border-cream/10 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-black text-lg text-cream">سلة طلباتك</h3>
+          <p id="cartTableSubtitle" class="text-xs text-gold font-semibold">طاولة 01</p>
+        </div>
+      </div>
+      <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-xl border border-cream/15 hover:border-gold flex items-center justify-center text-cream transition-all" aria-label="إغلاق">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3" data-lenis-prevent>
+      <!-- Dynamic -->
+    </div>
+
+    <!-- Footer / Checkout -->
+    <div class="p-5 border-t border-cream/10 bg-espresso/90 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <label for="drawerTableInput" class="text-xs font-bold text-cream/85 flex items-center gap-1.5">
+          <i data-lucide="utensils-crossed" class="w-3.5 h-3.5 text-gold"></i>
+          رقم الطاولة:
+        </label>
+        <input
+          id="drawerTableInput"
+          type="text"
+          value="01"
+          placeholder="مثال: 05"
+          class="w-24 px-3 py-1.5 rounded-xl bg-mocha border border-gold/30 text-center text-sm font-black text-cream focus:outline-none focus:border-gold"
+        />
+      </div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-sand">
+          <span>المجموع الفرعي</span>
+          <span id="cartSubtotal">0 درهم</span>
+        </div>
+        <div class="flex justify-between text-base font-black text-cream pt-2 border-t border-cream/10">
+          <span>الإجمالي</span>
+          <span id="cartTotal" class="text-gold">0 درهم</span>
+        </div>
+      </div>
+
+      <button
+        id="whatsappCheckoutBtn"
+        type="button"
+        class="magnetic-target w-full py-4 rounded-2xl bg-gradient-to-l from-[#25D366] to-[#1ca850] text-espresso font-black text-sm sm:text-base flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-lg"
+      >
+        <i data-lucide="message-circle" class="w-5 h-5 stroke-[2.3]"></i>
+        <span>إتمام الطلب عبر واتساب</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== ITEM CUSTOMIZATION MODAL ==================== -->
+  <div id="customModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div id="customModalCard" class="w-full max-w-lg rounded-3xl bg-mocha border border-gold/30 overflow-hidden shadow-luxury transform scale-95 opacity-0 transition-all duration-300">
+      <div class="relative h-48 sm:h-56 overflow-hidden">
+        <img id="modalItemImg" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-mocha via-mocha/20 to-transparent"></div>
+        <button id="closeCustomModal" type="button" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-espresso/80 backdrop-blur-md border border-cream/15 hover:border-gold flex items-center justify-center text-cream">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 id="modalItemTitle" class="text-xl font-black text-cream"></h3>
+            <p id="modalItemDesc" class="text-xs sm:text-sm text-sand mt-1"></p>
+          </div>
+          <div id="modalItemPrice" class="text-xl font-black text-gold shrink-0"></div>
+        </div>
+
+        <!-- Size -->
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-cream/85 block">الحجم</label>
+          <div class="grid grid-cols-3 gap-2" id="sizeOptions">
+            <button type="button" data-size="صغير" data-extra="0" class="opt-pill py-2.5 rounded-xl border border-gold/25 text-xs font-bold text-cream/85 transition-all">صغير</button>
+            <button type="button" data-size="وسط" data-extra="5" class="opt-pill selected py-2.5 rounded-xl border border-gold/25 text-xs font-bold text-cream/85 transition-all">وسط (+5 درهم)</button>
+            <button type="button" data-size="كبير" data-extra="10" class="opt-pill py-2.5 rounded-xl border border-gold/25 text-xs font-bold text-cream/85 transition-all">كبير (+10 درهم)</button>
+          </div>
+        </div>
+
+        <!-- Sugar -->
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-cream/85 block">درجة السكر</label>
+          <div class="grid grid-cols-3 gap-2" id="sugarOptions">
+            <button type="button" data-sugar="بدون سكر" class="opt-pill py-2.5 rounded-xl border border-gold/25 text-xs font-bold text-cream/85 transition-all">بدون سكر</button>
+            <button type="button" data-sugar="خفيف" class="opt-pill py-2.5 rounded-xl border border-gold/25 text-xs font-bold text-cream/85 transition-all">خفيف</button>
+            <button type="button" data-sugar="عادي" class="opt-pill selected py-2.5 rounded-xl border border-gold/25 text-xs font-bold text-cream/85 transition-all">عادي</button>
+          </div>
+        </div>
+
+        <!-- Extra Note -->
+        <div class="space-y-2">
+          <label for="modalNoteInput" class="text-xs font-bold text-cream/85 block">ملاحظة إضافية (اختياري)</label>
+          <input id="modalNoteInput" type="text" placeholder="مثال: حليب شوفان، بدون ثلج..." class="w-full px-4 py-2.5 rounded-xl bg-espresso border border-gold/25 text-sm text-cream placeholder:text-sand/50 focus:outline-none focus:border-gold" />
+        </div>
+
+        <!-- Quantity & Add -->
+        <div class="flex items-center gap-3 pt-2">
+          <div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-espresso border border-gold/25">
+            <button type="button" id="modalQtyMinus" class="w-7 h-7 rounded-lg hover:bg-roasted flex items-center justify-center text-cream">
+              <i data-lucide="minus" class="w-4 h-4"></i>
+            </button>
+            <span id="modalQtyVal" class="font-black text-base min-w-[20px] text-center">1</span>
+            <button type="button" id="modalQtyPlus" class="w-7 h-7 rounded-lg hover:bg-roasted flex items-center justify-center text-gold">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <button type="button" id="modalAddBtn" class="flex-1 py-3.5 rounded-xl bg-gradient-to-l from-gold to-[#b08053] text-espresso font-black text-sm hover:brightness-110 active:scale-[0.98] transition-all">
+            أضف للسلة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXTERNAL LIBRARIES (CDN) ==================== -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * ============================================================
+     *  إعدادات مقهى رُواق المركزية (قابلة للتعديل بسهولة)
+     * ============================================================
+     */
+    const CONFIG = {
+      cafeName: 'رُواق — RIWAQ',
+      whatsappNumber: '212600000000', // ضع رقم واتساب المقهى هنا بدون علامة +
+      currency: 'درهم',
+      defaultTable: '01',
+      storageCartKey: 'riwaq_luxury_cart_v2',
+      storageTableKey: 'riwaq_luxury_table_v2',
+    };
+
+    /**
+     * قائمة المنتجات الكاملة (10+ أصناف بصور Unsplash حقيقية)
+     */
+    const MENU_ITEMS = [
+      {
+        id: 'saffron-spanish-latte',
+        name: 'سبانيش لاتيه بالزعفران',
+        category: 'cold',
+        price: 42,
+        tag: 'الأكثر طلباً',
+        featured: true,
+        desc: 'دبل شوت إسبريسو مختص مع حليب كريمي بارد ولمسة زعفران مغربي فاخر.',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'roasted-flat-white',
+        name: 'فلات وايت محمّص',
+        category: 'hot',
+        price: 30,
+        tag: 'ساخن',
+        featured: true,
+        desc: 'قوام مخملي متوازن يبرز إيحاءات الكراميل والبندق المحمّص.',
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'smoked-vanilla-coldbrew',
+        name: 'كولد برو بالفانيلا المدخنة',
+        category: 'cold',
+        price: 38,
+        tag: 'بارد',
+        featured: true,
+        desc: 'منقوع على البارد لمدة 18 ساعة مع شراب فانيلا مدخنة طبيعية.',
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'pistachio-croissant',
+        name: 'كرواسون البيستاشيو',
+        category: 'bakery',
+        price: 36,
+        tag: 'جديد',
+        featured: true,
+        desc: 'عجين فرنسي مورّق بالزبدة محشو بكريمة الفستق المحمّص الغنية.',
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'v60-ethiopia',
+        name: 'قهوة V60 مقطّرة (إثيوبيا)',
+        category: 'hot',
+        price: 40,
+        tag: 'ساخن',
+        featured: false,
+        desc: 'استخلاص يدوي نقي بإيحاءات الياسمين والخوخ والحمضيات اللطيفة.',
+        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'cortado-double',
+        name: 'كورتادو دبل شوت',
+        category: 'hot',
+        price: 28,
+        tag: 'ساخن',
+        featured: false,
+        desc: 'نصف إسبريسو مركز ونصف حليب دافئ لمذاق قهوة واضح ومتوازن.',
+        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'iced-matcha-ceremonial',
+        name: 'ماتشا لاتيه بارد فاخر',
+        category: 'cold',
+        price: 40,
+        tag: 'بارد',
+        featured: false,
+        desc: 'ماتشا يابانية فاخرة مخفوقة يدوياً مع حليب بارد وثلج صافٍ.',
+        image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'san-sebastian-cake',
+        name: 'سان سيباستيان تشيزكيك',
+        category: 'bakery',
+        price: 45,
+        tag: 'الأكثر طلباً',
+        featured: false,
+        desc: 'قوام كريمي ناعم يُقدّم مع صوص الشوكولاتة البلجيكية الدافئة.',
+        image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'tiramisu-riwaq',
+        name: 'تيراميسو بإسبريسو رُواق',
+        category: 'bakery',
+        price: 42,
+        tag: 'جديد',
+        featured: false,
+        desc: 'طبقات بسكويت مغمّس بإسبريسو طازج وكريمة ماسكاربوني خفيفة.',
+        image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'morning-duo-offer',
+        name: 'عرض الصباح (قهوة + كرواسون)',
+        category: 'offers',
+        price: 55,
+        tag: 'عرض خاص',
+        featured: false,
+        desc: 'فلات وايت أو أمريكانو طازج مع كرواسون زبدة أو فستق بسعر مميز.',
+        image: 'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'duo-specialty-offer',
+        name: 'ثنائي رُواق (كوبان + حلى)',
+        category: 'offers',
+        price: 98,
+        tag: 'عرض خاص',
+        featured: false,
+        desc: 'مشروبان من اختيارك مع قطعة سان سيباستيان مثالية للمشاركة.',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+      },
+    ];
+
+    /**
+     * حالة التطبيق
+     */
+    let cart = safeLoad(CONFIG.storageCartKey, []);
+    let currentTable = detectTableFromURL();
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let modalState = { item: null, size: 'وسط', extra: 5, sugar: 'عادي', qty: 1 };
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('localStorage error:', e);
+      }
+    }
+
+    function detectTableFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const t = params.get('table');
+      if (t && t.trim()) {
+        const formatted = t.trim().padStart(2, '0');
+        safeSave(CONFIG.storageTableKey, formatted);
+        return formatted;
+      }
+      return safeLoad(CONFIG.storageTableKey, CONFIG.defaultTable);
+    }
+
+    function syncTableUI() {
+      const navText = document.getElementById('navTableText');
+      const drawerSub = document.getElementById('cartTableSubtitle');
+      const drawerInput = document.getElementById('drawerTableInput');
+      const qrInput = document.getElementById('qrTableInput');
+      navText.textContent = `طاولة ${currentTable}`;
+      drawerSub.textContent = `طاولة ${currentTable}`;
+      drawerInput.value = currentTable;
+      if (qrInput) qrInput.value = currentTable;
+    }
+
+    function notify(msg) {
+      Toastify({
+        text: msg,
+        duration: 2400,
+        gravity: 'bottom',
+        position: 'center',
+        stopOnFocus: true,
+        style: {
+          background: 'linear-gradient(135deg, #1b1511, #2a2018)',
+          color: '#f5efe6',
+          fontWeight: '700',
+          fontSize: '13px',
+          padding: '12px 22px',
+        },
+      }).showToast();
+    }
+
+    /**
+     * 1. Preloader & Cinematic Hero Entrance
+     */
+    function runPreloader(onComplete) {
+      const bar = document.getElementById('preloaderBar');
+      const pct = document.getElementById('preloaderPercent');
+      const loader = document.getElementById('preloader');
+      const obj = { val: 0 };
+
+      gsap.to(obj, {
+        val: 100,
+        duration: 1.15,
+        ease: 'power2.inOut',
+        onUpdate: () => {
+          const v = Math.round(obj.val);
+          bar.style.width = `${v}%`;
+          pct.textContent = `${v}%`;
+        },
+        onComplete: () => {
+          gsap.to(loader, {
+            yPercent: -100,
+            duration: 0.85,
+            ease: 'power4.inOut',
+            onComplete: () => {
+              loader.style.display = 'none';
+              if (onComplete) onComplete();
+            }
+          });
+        }
+      });
+    }
+
+    function animateHeroEntrance() {
+      gsap.from('.mask-line > span', {
+        yPercent: 115,
+        duration: 1.0,
+        stagger: 0.14,
+        ease: 'power4.out',
+      });
+      gsap.from('.hero-fade', {
+        opacity: 0,
+        y: 26,
+        duration: 0.85,
+        stagger: 0.1,
+        delay: 0.25,
+        ease: 'power3.out',
+      });
+    }
+
+    /**
+     * 2. Custom Magnetic Cursor (Desktop)
+     */
+    function initMagneticCursor() {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const dot = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+      let ringX = mouseX, ringY = mouseY;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = `${mouseX}px`;
+        dot.style.top = `${mouseY}px`;
+      });
+
+      const follow = () => {
+        ringX += (mouseX - ringX) * 0.14;
+        ringY += (mouseY - ringY) * 0.14;
+        ring.style.left = `${ringX}px`;
+        ring.style.top = `${ringY}px`;
+        requestAnimationFrame(follow);
+      };
+      follow();
+
+      document.body.addEventListener('mouseover', (e) => {
+        if (e.target.closest('a, button, .magnetic-target, input, .luxury-card')) {
+          document.body.classList.add('cursor-hover');
+        }
+      });
+      document.body.addEventListener('mouseout', (e) => {
+        if (e.target.closest('a, button, .magnetic-target, input, .luxury-card')) {
+          document.body.classList.remove('cursor-hover');
+        }
+      });
+    }
+
+    /**
+     * 3. Signature Drinks Swiper Showcase
+     */
+    function renderSignatureSwiper() {
+      const wrapper = document.getElementById('signatureWrapper');
+      const items = MENU_ITEMS.filter(i => i.featured);
+
+      wrapper.innerHTML = items.map(item => `
+        <div class="swiper-slide">
+          <div class="luxury-card rounded-3xl overflow-hidden group h-full flex flex-col">
+            <div class="relative h-64 sm:h-72 overflow-hidden">
+              <img
+                src="${item.image}"
+                onerror="this.src='https://placehold.co/800x600/14100d/c89b6e?text=RIWAQ'"
+                alt="${item.name}"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-mocha via-transparent to-transparent"></div>
+              <span class="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-espresso/80 backdrop-blur-md border border-gold/35 text-gold text-xs font-bold">
+                ${item.tag}
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="text-xl font-black text-cream">${item.name}</h3>
+                <p class="text-sm text-sand mt-1.5 leading-relaxed">${item.desc}</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-cream/10">
+                <div class="text-2xl font-black text-gold font-amiri">
+                  ${item.price} <span class="text-xs font-cairo text-sand">${CONFIG.currency}</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="openCustomizeModal('${item.id}')"
+                  class="magnetic-target px-4 py-2.5 rounded-xl bg-gradient-to-l from-gold to-[#b08053] text-espresso font-extrabold text-xs sm:text-sm flex items-center gap-1.5 hover:brightness-110 active:scale-95 transition-all"
+                >
+                  <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+                  <span>أضف للسلة</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      new Swiper('.signatureSwiper', {
+        slidesPerView: 1.12,
+        spaceBetween: 18,
+        grabCursor: true,
+        speed: 700,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.sig-next', prevEl: '.sig-prev' },
+        breakpoints: {
+          640: { slidesPerView: 2, spaceBetween: 22 },
+          1024: { slidesPerView: 3, spaceBetween: 26 },
+        }
+      });
+    }
+
+    /**
+     * 4. Sliding Category Pill + Menu Rendering
+     */
+    function moveCategoryPill(activeBtn) {
+      const indicator = document.getElementById('categoryIndicator');
+      const barRect = document.getElementById('categoryBar').getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      const offsetLeft = btnRect.left - barRect.left;
+      indicator.style.width = `${btnRect.width}px`;
+      indicator.style.left = `${offsetLeft}px`;
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const empty = document.getElementById('emptyMenuState');
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category === currentCategory;
+        const q = currentSearch.trim().toLowerCase();
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => `
+        <article class="menu-item-card luxury-card rounded-3xl overflow-hidden flex flex-col group cursor-pointer" onclick="openCustomizeModal('${item.id}')">
+          <div class="relative h-52 overflow-hidden bg-roasted">
+            <img
+              src="${item.image}"
+              onerror="this.src='https://placehold.co/700x500/14100d/c89b6e?text=RIWAQ'"
+              alt="${item.name}"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha/85 via-transparent to-transparent"></div>
+            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-espresso/80 backdrop-blur-md border border-gold/30 text-gold text-[11px] font-bold">
+              ${item.tag}
+            </span>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-cream group-hover:text-gold transition-colors">${item.name}</h3>
+              <p class="text-xs sm:text-sm text-sand mt-1.5 leading-relaxed line-clamp-2">${item.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3.5 border-t border-cream/10">
+              <div class="text-xl font-black text-gold font-amiri">
+                ${item.price} <span class="text-xs font-cairo text-sand">${CONFIG.currency}</span>
+              </div>
+              <span class="px-3.5 py-2 rounded-xl bg-roasted border border-gold/30 group-hover:bg-gold group-hover:text-espresso text-cream text-xs font-bold flex items-center gap-1.5 transition-all">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                <span>تخصيص وطلب</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+
+      gsap.fromTo('.menu-item-card',
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }
+      );
+    }
+
+    /**
+     * 5. Customization Modal Logic
+     */
+    function openCustomizeModal(id) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      if (!item) return;
+
+      modalState = { item, size: 'وسط', extra: 5, sugar: 'عادي', qty: 1 };
+
+      document.getElementById('modalItemImg').src = item.image;
+      document.getElementById('modalItemTitle').textContent = item.name;
+      document.getElementById('modalItemDesc').textContent = item.desc;
+      document.getElementById('modalNoteInput').value = '';
+      document.getElementById('modalQtyVal').textContent = '1';
+
+      document.querySelectorAll('#sizeOptions .opt-pill').forEach(b => b.classList.toggle('selected', b.dataset.size === 'وسط'));
+      document.querySelectorAll('#sugarOptions .opt-pill').forEach(b => b.classList.toggle('selected', b.dataset.sugar === 'عادي'));
+      updateModalPrice();
+
+      const modal = document.getElementById('customModal');
+      const card = document.getElementById('customModalCard');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      });
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customModal');
+      const card = document.getElementById('customModalCard');
+      card.classList.add('scale-95', 'opacity-0');
+      card.classList.remove('scale-100', 'opacity-100');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 260);
+    }
+
+    function updateModalPrice() {
+      if (!modalState.item) return;
+      const unit = modalState.item.price + modalState.extra;
+      const total = unit * modalState.qty;
+      document.getElementById('modalItemPrice').textContent = `${unit} ${CONFIG.currency}`;
+      document.getElementById('modalAddBtn').textContent = `أضف للسلة — ${total} ${CONFIG.currency}`;
+    }
+
+    function commitModalToCart() {
+      const { item, size, extra, sugar, qty } = modalState;
+      const note = document.getElementById('modalNoteInput').value.trim();
+      const unitPrice = item.price + extra;
+      const key = `${item.id}_${size}_${sugar}_${note}`;
+
+      const existing = cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          key,
+          id: item.id,
+          name: item.name,
+          image: item.image,
+          price: unitPrice,
+          size,
+          sugar,
+          note,
+          qty,
+        });
+      }
+
+      safeSave(CONFIG.storageCartKey, cart);
+      renderCart();
+
+      const badge = document.getElementById('cartBadge');
+      badge.classList.remove('badge-bounce');
+      void badge.offsetWidth;
+      badge.classList.add('badge-bounce');
+
+      closeCustomizeModal();
+      notify(`تمت إضافة "${item.name}" إلى السلة`);
+    }
+
+    /**
+     * 6. Cart Drawer Logic
+     */
+    function renderCart() {
+      const badge = document.getElementById('cartBadge');
+      const list = document.getElementById('cartItemsList');
+      const sub = document.getElementById('cartSubtotal');
+      const tot = document.getElementById('cartTotal');
+
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      badge.textContent = totalQty;
+      sub.textContent = `${totalPrice} ${CONFIG.currency}`;
+      tot.textContent = `${totalPrice} ${CONFIG.currency}`;
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16 text-sand">
+            <div class="w-16 h-16 rounded-2xl border border-gold/20 bg-roasted/60 flex items-center justify-center mb-4">
+              <i data-lucide="shopping-bag" class="w-7 h-7 text-gold/50"></i>
+            </div>
+            <p class="font-bold text-cream/85">سلتك فارغة حالياً</p>
+            <p class="text-xs mt-1">اختر مشروبك المفضل من المنيو لبدء الطلب</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl bg-roasted/80 border border-gold/15 flex gap-3 items-start">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-sm font-bold text-cream truncate">${item.name}</h4>
+            <p class="text-[11px] text-sand mt-0.5">${item.size} • ${item.sugar}${item.note ? ` • ${item.note}` : ''}</p>
+            <div class="flex items-center justify-between mt-2.5">
+              <span class="text-sm font-black text-gold font-amiri">${item.price * item.qty} ${CONFIG.currency}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-espresso border border-gold/25 flex items-center justify-center text-cream hover:border-gold">
+                  <i data-lucide="minus" class="w-3 h-3"></i>
+                </button>
+                <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
+                <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-gold text-espresso flex items-center justify-center hover:brightness-110">
+                  <i data-lucide="plus" class="w-3 h-3"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="removeCartItem(${idx})" class="text-sand/60 hover:text-red-400 transition-colors p-1" aria-label="حذف">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateCartQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      safeSave(CONFIG.storageCartKey, cart);
+      renderCart();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      safeSave(CONFIG.storageCartKey, cart);
+      renderCart();
+    }
+
+    function openCart() {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        overlay.classList.remove('opacity-0');
+        drawer.classList.remove('-translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      overlay.classList.add('opacity-0');
+      drawer.classList.add('-translate-x-full');
+      setTimeout(() => overlay.classList.add('hidden'), 420);
+    }
+
+    /**
+     * 7. Table Selection & WhatsApp Checkout
+     */
+    async function promptTableSelect() {
+      const { value } = await Swal.fire({
+        title: 'اختر رقم الطاولة',
+        input: 'number',
+        inputValue: parseInt(currentTable, 10) || 1,
+        inputAttributes: { min: 1, max: 20, step: 1 },
+        showCancelButton: true,
+        confirmButtonText: 'تأكيد الطاولة',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#c89b6e',
+        cancelButtonColor: '#2a2018',
+      });
+      if (value) {
+        currentTable = String(value).padStart(2, '0');
+        safeSave(CONFIG.storageTableKey, currentTable);
+        syncTableUI();
+        updateQRPreview();
+        notify(`تم ضبط الطلب لطاولة رقم ${currentTable}`);
+      }
+    }
+
+    async function handleWhatsAppCheckout() {
+      if (cart.length === 0) {
+        Swal.fire({
+          icon: 'info',
+          title: 'سلتك فارغة',
+          text: 'أضف صنفاً واحداً على الأقل من المنيو قبل إرسال الطلب.',
+          confirmButtonText: 'حسناً',
+          confirmButtonColor: '#c89b6e',
+        });
+        return;
+      }
+
+      const inputVal = document.getElementById('drawerTableInput').value.trim();
+      if (inputVal) {
+        currentTable = inputVal.padStart(2, '0');
+        safeSave(CONFIG.storageTableKey, currentTable);
+        syncTableUI();
+      }
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const lines = [
+        `*طلب جديد — ${CONFIG.cafeName}*`,
+        `------------------------`,
+        `الطاولة: ${currentTable}`,
+        ``,
+        `التفاصيل:`,
+        ...cart.map(i => `- ${i.qty}x ${i.name} (${i.size} / ${i.sugar}${i.note ? ` / ${i.note}` : ''}) : ${i.price * i.qty} ${CONFIG.currency}`),
+        `------------------------`,
+        `الإجمالي: ${total} ${CONFIG.currency}`,
+      ];
+
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      await Swal.fire({
+        icon: 'success',
+        title: 'تم تجهيز طلبك بنجاح',
+        text: `سيتم الآن فتح واتساب لإرسال طلب طاولة ${currentTable} بإجمالي ${total} ${CONFIG.currency}.`,
+        confirmButtonText: 'ممتاز',
+        confirmButtonColor: '#c89b6e',
+      });
+    }
+
+    /**
+     * 8. QR Code Experience
+     */
+    function buildTableUrl(num) {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      return `${base}?table=${encodeURIComponent(num)}`;
+    }
+
+    function updateQRPreview() {
+      const raw = document.getElementById('qrTableInput').value || '1';
+      const num = String(raw).padStart(2, '0');
+      document.getElementById('qrTableLabel').textContent = num;
+      const box = document.getElementById('qrContainer');
+      box.innerHTML = '';
+      new QRCode(box, {
+        text: buildTableUrl(num),
+        width: 155,
+        height: 155,
+        colorDark: '#0b0908',
+        colorLight: '#f5efe6',
+        correctLevel: QRCode.CorrectLevel.H,
+      });
+    }
+
+    function simulateScanTable() {
+      const num = String(document.getElementById('qrTableInput').value || '1').padStart(2, '0');
+      currentTable = num;
+      safeSave(CONFIG.storageTableKey, currentTable);
+      syncTableUI();
+      notify(`تم مسح رمز طاولة ${num} وتعيينها بنجاح`);
+    }
+
+    function openPrintQRModal() {
+      const num = String(document.getElementById('qrTableInput').value || '1').padStart(2, '0');
+      const url = buildTableUrl(num);
+      Swal.fire({
+        title: `رمز QR — طاولة ${num}`,
+        html: `
+          <div style="background:#f5efe6; padding:22px; border-radius:22px; display:inline-block; margin:8px auto;">
+            <div id="modalQrBox"></div>
+            <div style="color:#0b0908; font-weight:900; margin-top:12px;">مقهى رُواق — طاولة ${num}</div>
+            <div style="color:#5c4d3e; font-size:11px; margin-top:2px;">امسح الرمز لفتح المنيو والطلب</div>
+          </div>
+          <p style="font-size:11px; color:#c89b6e; word-break:break-all; margin-top:8px;">${url}</p>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'طباعة البطاقة',
+        cancelButtonText: 'إغلاق',
+        confirmButtonColor: '#c89b6e',
+        cancelButtonColor: '#2a2018',
+        didOpen: () => {
+          new QRCode(document.getElementById('modalQrBox'), {
+            text: url,
+            width: 180,
+            height: 180,
+            colorDark: '#0b0908',
+            colorLight: '#f5efe6',
+            correctLevel: QRCode.CorrectLevel.H,
+          });
+        }
+      }).then((res) => {
+        if (res.isConfirmed) window.print();
+      });
+    }
+
+    /**
+     * 9. ScrollTrigger & Lenis Choreography
+     */
+    function initScrollAnimations() {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Lenis Smooth Scroll
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+
+      // Navbar scroll state
+      const nav = document.getElementById('mainNav');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      // Hero background parallax zoom
+      gsap.to('#heroBgImg', {
+        scale: 1,
+        yPercent: 12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        }
+      });
+
+      // Story stacked parallax
+      gsap.to('.parallax-img-slow', {
+        y: -35,
+        ease: 'none',
+        scrollTrigger: { trigger: '#story', start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+      gsap.to('.parallax-img-fast', {
+        y: -75,
+        ease: 'none',
+        scrollTrigger: { trigger: '#story', start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+
+      // Generic reveal-up sections
+      gsap.utils.toArray('.reveal-up').forEach(el => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 36,
+          duration: 0.85,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 84%', once: true }
+        });
+      });
+
+      // Counters count-up
+      document.querySelectorAll('.counter').forEach(counter => {
+        const target = +counter.dataset.target;
+        const obj = { val: 0 };
+        ScrollTrigger.create({
+          trigger: counter,
+          start: 'top 88%',
+          once: true,
+          onEnter: () => {
+            gsap.to(obj, {
+              val: target,
+              duration: 1.8,
+              ease: 'power2.out',
+              onUpdate: () => {
+                counter.textContent = Math.round(obj.val).toLocaleString('en-US');
+              }
+            });
+          }
+        });
+      });
+    }
+
+    /**
+     * Initialization on DOMContentLoaded
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      syncTableUI();
+      renderSignatureSwiper();
+      renderMenu();
+      renderCart();
+      updateQRPreview();
+      initMagneticCursor();
+      initScrollAnimations();
+
+      // Position initial category pill
+      const firstCat = document.querySelector('.cat-tab[data-cat="all"]');
+      if (firstCat) setTimeout(() => moveCategoryPill(firstCat), 150);
+
+      // Run Preloader then reveal Hero
+      runPreloader(() => animateHeroEntrance());
+
+      // Category tab click events
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cat-tab').forEach(b => {
+            b.classList.remove('text-espresso', 'font-extrabold');
+            b.classList.add('text-cream/80', 'font-bold');
+          });
+          btn.classList.remove('text-cream/80', 'font-bold');
+          btn.classList.add('text-espresso', 'font-extrabold');
+          moveCategoryPill(btn);
+          currentCategory = btn.dataset.cat;
+          renderMenu();
+        });
+      });
+
+      // Live search
+      document.getElementById('menuSearch').addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderMenu();
+      });
+
+      // Customization modal events
+      document.querySelectorAll('#sizeOptions .opt-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#sizeOptions .opt-pill').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          modalState.size = btn.dataset.size;
+          modalState.extra = parseInt(btn.dataset.extra, 10) || 0;
+          updateModalPrice();
+        });
+      });
+
+      document.querySelectorAll('#sugarOptions .opt-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#sugarOptions .opt-pill').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          modalState.sugar = btn.dataset.sugar;
+        });
+      });
+
+      document.getElementById('modalQtyMinus').addEventListener('click', () => {
+        if (modalState.qty > 1) {
+          modalState.qty -= 1;
+          document.getElementById('modalQtyVal').textContent = modalState.qty;
+          updateModalPrice();
+        }
+      });
+
+      document.getElementById('modalQtyPlus').addEventListener('click', () => {
+        modalState.qty += 1;
+        document.getElementById('modalQtyVal').textContent = modalState.qty;
+        updateModalPrice();
+      });
+
+      document.getElementById('modalAddBtn').addEventListener('click', commitModalToCart);
+      document.getElementById('closeCustomModal').addEventListener('click', closeCustomizeModal);
+      document.getElementById('customModal').addEventListener('click', (e) => {
+        if (e.target.id === 'customModal') closeCustomizeModal();
+      });
+
+      // Drawer & Nav events
+      document.getElementById('navTableBtn').addEventListener('click', promptTableSelect);
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartOverlay').addEventListener('click', closeCart);
+      document.getElementById('whatsappCheckoutBtn').addEventListener('click', handleWhatsAppCheckout);
+
+      // Keep sliding pill aligned on resize
+      window.addEventListener('resize', () => {
+        const active = document.querySelector(`.cat-tab[data-cat="${currentCategory}"]`);
+        if (active) moveCategoryPill(active);
+      });
+    });
+  </script>
+</body>
+</html>
